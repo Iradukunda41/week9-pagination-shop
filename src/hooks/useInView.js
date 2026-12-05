@@ -1,0 +1,18 @@
+import { useEffect, useRef, useState } from "react"
+
+// Tells you when an element is visible. Used for the infinite-scroll sentinel.
+export function useInView(options) {
+  const ref = useRef(null)
+  const [inView, setInView] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), options)
+    observer.observe(el)
+    return () => observer.disconnect()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [options?.rootMargin])
+
+  return [ref, inView]
+}
